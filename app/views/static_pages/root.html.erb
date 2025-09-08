@@ -1,0 +1,75 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 flex items-start justify-center font-mono py-8">
+  <div class="max-w-4xl w-full bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-2xl shadow-2xl p-8 mx-4 backdrop-blur-sm">
+    <!-- Header -->
+    <div class="text-center mb-8 border-b border-white pb-6">
+      <h1 class="text-5xl font-bold text-white mb-3 tracking-tight">
+        <span class="text-white">Somos</span> Internet
+      </h1>
+      <h2 class="text-xl font-medium text-gray-300 tracking-wide">¿Por qué somos diferentes?</h2>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <div class="space-y-4">
+        <div class="bg-gray-900 border border-white rounded-lg p-4">
+          <h3 class="text-white font-semibold mb-2">Internet que vuela</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Tenemos fibra óptica de verdad, no esas conexiones "hasta" que te prometen otros. 
+            La meta es ser los más rápidos de toda Latinoamérica (y vamos por buen camino).
+          </p>
+        </div>
+        
+        <div class="bg-gray-900 border border-white rounded-lg p-4">
+          <h3 class="text-white font-semibold mb-2">Tecnología propia</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            No compramos routers chinos genéricos. Creamos nuestros propios equipos Orb aquí en Colombia. 
+            Es como tener un iPhone vs un Android pirata.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-gray-900 border border-white rounded-lg p-4">
+          <h3 class="text-white font-semibold mb-2">Red propia</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Nuestra infraestructura es nuestra. No dependemos de terceros, por eso podemos 
+            ofrecer precios justos y conexión dedicada real.
+          </p>
+        </div>
+        
+        <div class="bg-gray-900 border border-white rounded-lg p-4">
+          <h3 class="text-white font-semibold mb-2">Creciendo rápido</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Empezamos en 2018 con un barrio en Medellín. Hoy ya tenemos más de 45,000 clientes 
+            felices en Medellín y Bogotá.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clock Section -->
+    <div class="bg-black border border-white rounded-lg p-4 mb-6 text-center">
+      <p class="text-white font-medium tracking-wider">
+        <span id="hora" class="text-lg"></span>
+      </p>
+    </div>
+
+    <script>
+      function reloj() {
+        const hour = new Date()
+        const format = hour.toLocaleTimeString("es-CO", { hour12: false})
+        const date = hour.toLocaleDateString("es-CO", { year: 'numeric', month: 'numeric', day: 'numeric' })
+        document.getElementById("hora").innerHTML = date + " | " + format
+      }
+
+      setInterval(reloj, 1000);
+      reloj();
+    </script>
+    
+    <!-- Navigation -->
+    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+      <%= link_to "Somos", static_pages_somos_path, class: "flex-1 bg-white hover:bg-gray-200 text-black px-6 py-3 rounded-lg text-center font-medium transition-all duration-300 shadow-lg hover:shadow-xl border border-gray-300" %>
+      <%= link_to "Tech", static_pages_tech_path, class: "flex-1 bg-white hover:bg-gray-200 text-black px-6 py-3 rounded-lg text-center font-medium transition-all duration-300 shadow-lg hover:shadow-xl border border-gray-300" %>
+    </div>
+  </div>
+</div>

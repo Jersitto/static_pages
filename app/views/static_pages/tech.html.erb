@@ -1,0 +1,178 @@
+
+
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 flex items-start justify-center font-mono py-8">
+  <div class="max-w-4xl w-full bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-2xl shadow-2xl p-8 mx-4 backdrop-blur-sm">
+    <!-- Header -->
+    <div class="text-center mb-8 border-b border-white pb-6">
+      <h1 class="text-5xl font-bold text-white mb-3 tracking-tight">
+        <span class="text-white">Tech</span>
+      </h1>
+      <p class="text-gray-400 text-lg">Conocimientos técnicos en Ruby on Rails</p>
+    </div>
+
+    <!-- Technical Questions -->
+    <div class="space-y-6 mb-8">
+      <div class="bg-gray-900 border border-white rounded-lg p-6">
+        <h2 class="text-white font-bold text-xl mb-4">Convention over Configuration</h2>
+        <p class="text-gray-300 mb-4">
+          Esto básicamente significa que Rails ya tiene muchas cosas predefinidas para que no tengamos que configurar todo desde cero. 
+          Es como cuando vas a un restaurante y ya saben cómo preparar los platos sin que tengas que explicar cada paso.
+        </p>
+        <div class="bg-black rounded-lg p-4 mb-3">
+          <h3 class="text-white font-semibold mb-2">Por ejemplo:</h3>
+          <p class="text-gray-300 text-sm mb-2">Si creo un modelo "User", Rails ya sabe que:</p>
+          <ul class="text-gray-300 text-sm space-y-1 ml-4">
+            <li>- La tabla se va a llamar "users" (plural)</li>
+            <li>- El archivo va en app/models/user.rb</li>
+            <li>- Las rutas van a ser /users, /users/new, etc.</li>
+          </ul>
+          <p class="text-gray-300 text-sm mt-2">Todo esto sin que yo tenga que configurarlo manualmente.</p>
+        </div>
+      </div>
+
+      <!-- RESTful Routing -->
+      <div class="bg-gray-900 border border-white rounded-lg p-6">
+        <h2 class="text-white font-bold text-xl mb-4">RESTful Routing</h2>
+        <p class="text-gray-300 mb-4">
+          Es la forma "estándar" de organizar las rutas en Rails. Básicamente, para cada recurso (como subscriptions) 
+          tienes las mismas 7 rutas siempre. Es súper útil porque una vez que te aprendes el patrón, ya sabes cómo 
+          funciona cualquier aplicación Rails.
+        </p>
+        <div class="bg-black rounded-lg p-4 overflow-x-auto">
+          <p class="text-gray-400 text-sm mb-3">Para un recurso "subscription":</p>
+          <table class="w-full text-sm font-mono text-gray-300">
+            <thead>
+              <tr class="text-white border-b border-gray-600">
+                <th class="text-left py-2">HTTP</th>
+                <th class="text-left py-2">URL</th>
+                <th class="text-left py-2">Acción</th>
+                <th class="text-left py-2">Para qué sirve</th>
+              </tr>
+            </thead>
+            <tbody class="space-y-1">
+              <tr><td class="py-1">GET</td><td>/subscriptions</td><td>index</td><td>Ver todas las suscripciones</td></tr>
+              <tr><td class="py-1">GET</td><td>/subscriptions/new</td><td>new</td><td>Formulario para crear una nueva</td></tr>
+              <tr><td class="py-1">POST</td><td>/subscriptions</td><td>create</td><td>Guardar la nueva suscripción</td></tr>
+              <tr><td class="py-1">GET</td><td>/subscriptions/123</td><td>show</td><td>Ver una suscripción específica</td></tr>
+              <tr><td class="py-1">GET</td><td>/subscriptions/123/edit</td><td>edit</td><td>Formulario para editarla</td></tr>
+              <tr><td class="py-1">PATCH</td><td>/subscriptions/123</td><td>update</td><td>Guardar los cambios</td></tr>
+              <tr><td class="py-1">DELETE</td><td>/subscriptions/123</td><td>destroy</td><td>Eliminarla</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ecuación Cuadrática -->
+      <div class="bg-gray-900 border border-white rounded-lg p-6">
+        <h2 class="text-white font-bold text-xl mb-4">Solver de Ecuaciones Cuadráticas</h2>
+        <p class="text-gray-300 mb-4">
+          Me tocó hacer esto para un ejercicio. Es un programa que resuelve esas ecuaciones de matemáticas 
+          tipo ax² + bx + c = 0. Usa la fórmula del estudiante que te enseñan en el colegio:
+        </p>
+        <div class="bg-black rounded-lg p-4 overflow-x-auto">
+          <pre class="text-gray-300 text-sm"><code>def solve_cuadratica(a, b, c)
+    if(a == 0)
+      return "No es una ecuación cuadrática"
+    end
+    discriminante = b**2 - 4*a*c
+    if discriminante < 0 
+      return "No hay soluciones reales"
+    elseif discriminante == 0
+      x = -b / (2*a)
+      return "Una solución real: x = #{x}"
+    else sqrt_d = Math.sqrt(discriminante)
+      x1 = (-b + sqrt_d) / (2*a)
+      x2 = (-b - sqrt_d) / (2*a)
+      return "Dos soluciones reales: x1 = #{x1}, x2 = #{x2}"
+    end
+  end
+
+# Probando con algunos ejemplos:
+puts solve_cuadratica(1, -5, 6)   # dos soluciones reales x1 = 3.0, x2 = 2.0
+puts solve_cuadratica(1, 0, -4)   # una solución real x = 2.0
+      </div>
+
+      <!-- Factorial -->
+      <div class="bg-gray-900 border border-white rounded-lg p-6">
+        <h2 class="text-white font-bold text-xl mb-4">Calculadora de Factorial</h2>
+        <p class="text-gray-300 mb-4">
+          Este programa calcula factoriales (n!). 
+          Lo hice sin usar métodos predefinidos para practicar los loops básicos:
+        </p>
+        <div class="bg-black rounded-lg p-4 overflow-x-auto">
+          <pre class="text-gray-300 text-sm"><code> 
+def factorial(num)
+  # Casos base
+  return 1 if num <= 1
+  
+  result = 1
+  counter = 2
+  
+  while counter <= num
+    result = result * counter
+    counter += 1
+  end
+  
+  result
+end
+
+
+# Resolución
+puts factorial(5)     # 120
+          </code></pre>
+        </div>
+      </div>
+      <div class="bg-gray-900 border border-white rounded-lg p-6">
+        <h2 class="text-white font-bold text-xl mb-4">Comandos de Git</h2>
+        <div class="grid md:grid-cols-1 gap-4">
+          <div class="bg-black rounded-lg p-4">
+            <h3 class="text-white font-semibold mb-2">Para crear una rama nueva:</h3>
+            <pre class="text-gray-300 text-sm"><code># Lo que siempre uso (crea la rama Y me cambia a ella)
+git checkout -b mi-nueva-feature
+
+
+# También puedo crear sin cambiarme:
+git branch mi-nueva-rama</code></pre>
+          </div>
+          
+          <div class="bg-black rounded-lg p-4">
+            <h3 class="text-white font-semibold mb-2">Para guardar cambios:</h3>
+            <pre class="text-gray-300 text-sm"><code># Agregar todos los archivos modificados
+git add .
+
+# O solo archivos específicos (más seguro)
+git add app/controllers/users_controller.rb
+git add app/views/users/
+
+# Hacer el commit con un mensaje descriptivo
+git commit -m "Add user authentication feature"
+
+# Shortcut: add + commit en uno
+git commit -am "Fix typo in welcome message"</code></pre>
+          </div>
+          
+          <div class="bg-black rounded-lg p-4">
+            <h3 class="text-white font-semibold mb-2">Para revisar el historial:</h3>
+            <pre class="text-gray-300 text-sm"><code># Ver todos los commits (salir con 'q')
+git log
+
+#versión compacta
+git log --oneline
+
+# Solo los últimos commits
+git log -3
+
+# Con gráfico (útil para ver branches)
+git log --graph --oneline --all</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+      <%= link_to "Root", root_path, class: "flex-1 bg-white hover:bg-gray-200 text-black px-6 py-3 rounded-lg text-center font-medium transition-all duration-300 shadow-lg hover:shadow-xl border border-gray-300" %>
+      <%= link_to "Somos", static_pages_somos_path, class: "flex-1 bg-white hover:bg-gray-200 text-black px-6 py-3 rounded-lg text-center font-medium transition-all duration-300 shadow-lg hover:shadow-xl border border-gray-300" %>
+    </div>
+  </div>
+</div>
